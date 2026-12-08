@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Reading library</title>
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="library.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="library.js?v=6" defer></script>
 </head>
 <body>
   <main>
@@ -42,7 +42,7 @@
     <section id="library" hidden>
       <header class="top">
         <div><h1>Readings</h1><p id="count" class="muted"></p></div>
-        <div class="top-actions"><a href="#flashcards" class="secondary">Flashcards ↓</a><button id="lock" type="button" class="secondary">Išvažiuoti</button></div>
+        <div class="top-actions"><a href="#flashcards" class="secondary">Flashcards ↓</a><button id="lock" type="button" class="secondary">Lock</button></div>
       </header>
       <div class="searchbar"><label for="search" class="sr-only">Search readings</label><input id="search" type="search" placeholder="Search readings…" autocomplete="off"></div>
       <nav id="regions" aria-label="Regions"></nav>
@@ -80,9 +80,10 @@
     </section>
   </main>
   <dialog id="viewer">
-    <div class="toolbar"><h2 id="viewer-title">PDF preview</h2><a id="save" class="secondary">Download</a><button id="close" class="secondary" type="button">Close</button></div>
+    <div class="toolbar"><h2 id="viewer-title">PDF preview</h2><a id="open-tab" class="secondary" target="_blank" rel="noopener noreferrer">Open in new tab</a><a id="save" class="secondary">Download PDF</a><button id="close" class="secondary" type="button">Close</button></div>
     <p id="page-note" class="muted"></p>
-    <iframe id="preview" title="Reading PDF"></iframe>
+    <div id="pdf-fallback" hidden><p>The PDF is ready. Open it in a new tab or download it and open it with your phone’s PDF viewer.</p><p class="muted">If your browser blocks the new tab or cannot display the PDF, use Download PDF instead.</p></div>
+    <iframe id="preview" title="Reading PDF" hidden></iframe>
   </dialog>
 </body>
 </html>

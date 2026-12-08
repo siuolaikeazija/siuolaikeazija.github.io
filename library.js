@@ -7,6 +7,8 @@
   const downloadURLs = new Set();
   const login = $('login'), password = $('password'), unlock = $('unlock');
   const viewer = $('viewer');
+  // Chromium's native embedded PDF viewer may be blocked by strict CSP.
+  const externalPDF = /Android|iPhone|iPad|iPod|Chrome|Chromium|CriOS|Edg|OPR|SamsungBrowser/i.test(navigator.userAgent) && !/Firefox|FxiOS/i.test(navigator.userAgent);
 
   async function get(path, type) {
     const response = await fetch(path, {cache: 'no-store', credentials: 'omit'});
@@ -25,6 +27,10 @@
   }
   function clearPreview() {
     $('preview').removeAttribute('src');
+    $('preview').hidden = true;
+    $('open-tab').removeAttribute('href');
+    $('pdf-fallback').hidden = true;
+    viewer.classList.remove('external-pdf');
     $('save').removeAttribute('href');
     $('viewer-title').textContent = 'PDF preview';
     if (previewURL) URL.revokeObjectURL(previewURL);
@@ -131,8 +137,12 @@
         clearPreview(); previewURL = url;
         $('viewer-title').textContent = entry.title;
         const page = Number.isSafeInteger(entry.page) && entry.page > 0 ? entry.page : 1;
-        $('preview').src = url + '#page=' + page;
-        $('page-note').textContent = page > 1 ? `Requested opening page: ${page}. Browser PDF viewer support varies.` : '';
+        $('open-tab').href = url + '#page=' + page;
+        viewer.classList.toggle('external-pdf', externalPDF);
+        $('pdf-fallback').hidden = !externalPDF;
+        $('preview').hidden = externalPDF;
+        if (!externalPDF) $('preview').src = url + '#page=' + page;
+        $('page-note').textContent = page > 1 ? `Requested opening page: ${page}. If you download the PDF, navigate to this page manually.` : '';
         $('save').href = url; $('save').download = entry.filename;
         if (!viewer.open) viewer.showModal();
       } else {

@@ -105,3 +105,11 @@ main:has(#locked:not([hidden])) { max-width: 1160px; }
 .bottom-banner { margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
 .bottom-banner img { display: block; width: 100%; height: auto; border-radius: 10px; }
 @media (max-width: 520px) { .bottom-banner { margin-top: 32px; padding-top: 16px; } }
+
+/* Native PDF viewer compatibility: explicit links, no embedded frame on Chromium. */
+#viewer.external-pdf { width: min(94vw, 620px); height: auto; max-height: 90vh; padding: 22px; }
+#viewer .toolbar { flex-wrap: wrap; }
+#viewer.external-pdf .toolbar h2 { flex: 1 1 100%; }
+#pdf-fallback { padding: 12px 0 4px; line-height: 1.55; }
+#pdf-fallback p + p { margin-top: 12px; }
+#viewer #open-tab { background: var(--button); color: var(--button-text); }
