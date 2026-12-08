@@ -1,12 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Website</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Azijos raida</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="library.js?v=4" defer></script>
 </head>
 <body>
-    <h1>Hello, world!</h1>
-    <p>My GitHub Pages website.</p>
+  <main>
+    <section id="locked">
+      <form id="login">
+        <label for="password" class="sr-only">Password</label>
+        <input id="password" type="password" placeholder="Password" required autocomplete="current-password" autofocus>
+        <button id="unlock" type="submit">Įvažiuoti</button>
+      </form>
+      <p id="login-status" role="status" aria-live="polite"></p>
+      <noscript>JavaScript is required to unlock the library and calculate the countdown.</noscript>
+      <section class="exam-schedule" lang="lt" aria-labelledby="exam-heading">
+        <header class="exam-header">
+          <div><p class="exam-eyebrow">2027 m. sausis</p><h1 id="exam-heading">Egzaminų tvarkaraštis</h1></div>
+          <p class="exam-zone">Vilniaus laiku (EET)</p>
+        </header>
+        <div class="exam-scroll" role="region" aria-label="Egzaminų lentelė" tabindex="0">
+          <table class="exam-table">
+            <thead><tr><th scope="col">Data</th><th scope="col">Savaitės diena</th><th scope="col">Laikas</th><th scope="col">Dalykas</th><th scope="col">Forma</th><th scope="col">Vieta / auditorija</th><th scope="col">Liko dienų</th></tr></thead>
+            <tbody>
+              <tr><td><time datetime="2027-01-04T10:00:00+02:00">2027-01-04</time></td><td>Pirmadienis</td><td>10:00</td><th scope="row">ŠA tyrimo metodai</th><td><span class="exam-mode">Online</span></td><td>online</td><td class="exam-count"><strong class="exam-days">—</strong><small class="exam-exact"></small></td></tr>
+              <tr><td><time datetime="2027-01-11T18:00:00+02:00">2027-01-11</time></td><td>Pirmadienis</td><td>18:00</td><th scope="row">ŠA raida</th><td><span class="exam-mode">Raštu</span></td><td>208 aud. Konfuc. inst.</td><td class="exam-count"><strong class="exam-days">—</strong><small class="exam-exact"></small></td></tr>
+              <tr><td><time datetime="2027-01-14T17:00:00+02:00">2027-01-14</time></td><td>Ketvirtadienis</td><td>17:00</td><th scope="row">Migracija ir identiteto politika</th><td><span class="exam-mode">Raštu</span></td><td>Hindi auditorija</td><td class="exam-count"><strong class="exam-days">—</strong><small class="exam-exact"></small></td></tr>
+              <tr><td><time datetime="2027-01-19T17:00:00+02:00">2027-01-19</time></td><td>Antradienis</td><td>17:00</td><th scope="row">Pokolonijinių studijų metodologijos</th><td><span class="exam-mode">Raštu</span></td><td>Didžioji Konfucijaus Auditorija</td><td class="exam-count"><strong class="exam-days">—</strong><small class="exam-exact"></small></td></tr>
+            </tbody>
+          </table>
+        </div>
+<!--        <p class="exam-note">Dienų skaičius – kalendorinių dienų skirtumas; po juo – laikas iki egzamino pradžios, minutės tikslumu.</p> -->
+      </section>
+    </section>
+    <section id="library" hidden>
+      <header class="top">
+        <div><h1>Readings</h1><p id="count" class="muted"></p></div>
+        <div class="top-actions"><a href="#flashcards" class="secondary">Flashcards ↓</a><button id="lock" type="button" class="secondary">Lock</button></div>
+      </header>
+      <div class="searchbar"><label for="search" class="sr-only">Search readings</label><input id="search" type="search" placeholder="Search readings…" autocomplete="off"></div>
+      <nav id="regions" aria-label="Regions"></nav>
+      <p id="article-status" role="status" aria-live="polite"></p>
+      <div id="articles"></div>
+      <p id="empty" hidden>No matching readings.</p>
+      <section id="flashcards" aria-labelledby="fc-heading" class="flashcards">
+        <header class="fc-header"><div><p class="fc-kicker">Active recall</p><h2 id="fc-heading">Flashcards</h2></div></header>
+        <p id="fc-status" class="muted" role="status">Loading flashcards…</p>
+        <div id="fc-study" hidden>
+          <div class="fc-options">
+            <label>Timeline<select id="fc-deck"></select></label>
+            <label>Direction<select id="fc-direction"><option value="date">Date → event</option><option value="event">Event → date</option></select></label>
+            <button type="button" class="secondary" id="fc-shuffle">Shuffle</button>
+          </div>
+          <p id="fc-note" class="muted"></p>
+          <div class="fc-progress-row"><span id="fc-position"></span><span id="fc-score"></span></div>
+          <progress id="fc-progress" max="100" value="0" aria-label="Known cards"></progress>
+          <button type="button" id="fc-card" class="fc-card" aria-label="Reveal answer">
+            <span id="fc-side" class="fc-side"></span>
+            <span id="fc-content" class="fc-content"></span>
+            <span class="fc-hint" id="fc-hint"></span>
+          </button>
+          <div class="fc-controls">
+            <button type="button" class="secondary" id="fc-prev">← Previous</button>
+            <div class="fc-ratings"><button type="button" class="secondary" id="fc-missed">Review again</button><button type="button" id="fc-known">Known ✓</button></div>
+            <button type="button" class="secondary" id="fc-next">Next →</button>
+          </div>
+          <div class="fc-footer"><button type="button" class="secondary" id="fc-review">Review remaining</button><button type="button" class="secondary" id="fc-reset">Reset / chronological order</button><p class="muted">Progress lasts until you lock or reload the page.</p></div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <dialog id="viewer">
+    <div class="toolbar"><h2 id="viewer-title">PDF preview</h2><a id="save" class="secondary">Download</a><button id="close" class="secondary" type="button">Close</button></div>
+    <p id="page-note" class="muted"></p>
+    <iframe id="preview" title="Reading PDF"></iframe>
+  </dialog>
 </body>
 </html>
