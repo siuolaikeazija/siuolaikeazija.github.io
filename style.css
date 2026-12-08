@@ -100,3 +100,8 @@ main:has(#locked:not([hidden])) { max-width: 1160px; }
 @media (max-width:520px) { .fc-controls { justify-content:space-between; } .fc-ratings { order:3; width:100%; } .fc-card { min-height:270px; } }
 
 .top-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; }
+
+/* Bottom banner, visible in the unlocked library only */
+.bottom-banner { margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+.bottom-banner img { display: block; width: 100%; height: auto; border-radius: 10px; }
+@media (max-width: 520px) { .bottom-banner { margin-top: 32px; padding-top: 16px; } }

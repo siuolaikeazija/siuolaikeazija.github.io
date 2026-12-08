@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>Azijos raida</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; frame-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Reading library</title>
+  <link rel="stylesheet" href="style.css?v=5">
   <script src="library.js?v=4" defer></script>
 </head>
 <body>
@@ -16,7 +16,7 @@
       <form id="login">
         <label for="password" class="sr-only">Password</label>
         <input id="password" type="password" placeholder="Password" required autocomplete="current-password" autofocus>
-        <button id="unlock" type="submit">Įvažiuoti</button>
+        <button id="unlock" type="submit">Enter</button>
       </form>
       <p id="login-status" role="status" aria-live="polite"></p>
       <noscript>JavaScript is required to unlock the library and calculate the countdown.</noscript>
@@ -36,13 +36,13 @@
             </tbody>
           </table>
         </div>
-<!--        <p class="exam-note">Dienų skaičius – kalendorinių dienų skirtumas; po juo – laikas iki egzamino pradžios, minutės tikslumu.</p> -->
+        <p class="exam-note">Dienų skaičius – kalendorinių dienų skirtumas; po juo – laikas iki egzamino pradžios, minutės tikslumu.</p>
       </section>
     </section>
     <section id="library" hidden>
       <header class="top">
         <div><h1>Readings</h1><p id="count" class="muted"></p></div>
-        <div class="top-actions"><a href="#flashcards" class="secondary">Flashcards ↓</a><button id="lock" type="button" class="secondary">Lock</button></div>
+        <div class="top-actions"><a href="#flashcards" class="secondary">Flashcards ↓</a><button id="lock" type="button" class="secondary">Išvažiuoti</button></div>
       </header>
       <div class="searchbar"><label for="search" class="sr-only">Search readings</label><input id="search" type="search" placeholder="Search readings…" autocomplete="off"></div>
       <nav id="regions" aria-label="Regions"></nav>
@@ -74,6 +74,9 @@
           <div class="fc-footer"><button type="button" class="secondary" id="fc-review">Review remaining</button><button type="button" class="secondary" id="fc-reset">Reset / chronological order</button><p class="muted">Progress lasts until you lock or reload the page.</p></div>
         </div>
       </section>
+      <footer class="bottom-banner">
+        <img src="bottom-banner.webp" width="1865" height="478" loading="lazy" decoding="async" alt="Humorous flashcard statistics banner: 601 flashcards, flanked by two mirrored portraits.">
+      </footer>
     </section>
   </main>
   <dialog id="viewer">
